@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="AI for Engineers · EGR 4V97 · Spring 2027">
+<meta property="og:description" content="A one-credit Baylor course on using AI to solve real engineering problems, with attention to ethics and societal impact.">
+<meta property="og:image" content="https://drtbaylor.github.io/ai-for-engineers/flyer.jpg">
+<meta property="og:url" content="https://drtbaylor.github.io/ai-for-engineers/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23154734'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='900' font-size='15' text-anchor='middle' fill='%23FFB81C'%3EAI%3C/text%3E%3C/svg%3E">
+<title>AI for Engineers</title>
+<meta name="description" content="EGR 4V97, Spring 2027. A one-credit course on building AI knowledge and skills to solve real engineering problems, with attention to ethical and societal impact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    --paper: #F5F7F3;
+    --surface: #FFFFFF;
+    --ink: #13251D;
+    --muted: #55665D;
+    --rule: #C8D3CB;
+    --grid: rgba(21, 71, 52, 0.06);
+    --green: #154734;
+    --green-soft: #E3ECE6;
+    --gold: #FFB81C;
+    --gold-ink: #13251D;
+    --link: #154734;
+
+    --display: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+    --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+    --step--1: 0.8125rem;
+    --step-0: 1.0625rem;
+    --step-1: 1.25rem;
+    --step-2: 1.625rem;
+    --step-3: 2.25rem;
+    --step-4: clamp(2.75rem, 7vw, 5rem);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --paper: #0E1A15;
+      --surface: #14241D;
+      --ink: #E6EDE8;
+      --muted: #9DB0A5;
+      --rule: #2A3F35;
+      --grid: rgba(160, 210, 185, 0.05);
+      --green: #8FCBAA;
+      --green-soft: #1A3027;
+      --link: #A8DABF;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #0E1A15;
+    --surface: #14241D;
+    --ink: #E6EDE8;
+    --muted: #9DB0A5;
+    --rule: #2A3F35;
+    --grid: rgba(160, 210, 185, 0.05);
+    --green: #8FCBAA;
+    --green-soft: #1A3027;
+    --link: #A8DABF;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: var(--step-0);
+    line-height: 1.6;
+  }
+  a { color: var(--link); text-underline-offset: 3px; }
+  a:focus-visible, summary:focus-visible, .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+  .wrap { max-width: 1080px; margin-inline: auto; padding-inline: 20px; }
+  h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.05; }
+  h2 { font-size: var(--step-3); font-weight: 800; font-variation-settings: "wdth" 112; letter-spacing: -0.01em; }
+  h3 { font-size: var(--step-1); font-weight: 700; font-variation-settings: "wdth" 105; line-height: 1.2; }
+  p { margin: 0; }
+  .label {
+    font-family: var(--mono);
+    font-size: var(--step--1);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* Top bar */
+  .topbar { border-bottom: 1px solid var(--rule); background: var(--paper); }
+  .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+  .topbar .course { font-family: var(--mono); font-size: var(--step--1); letter-spacing: 0.06em; }
+  .topbar .course b { font-weight: 500; color: var(--green); }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--gold); color: var(--gold-ink);
+    font-family: var(--display); font-weight: 800; font-variation-settings: "wdth" 110;
+    font-size: var(--step-0); letter-spacing: 0.01em;
+    padding: 12px 20px; border-radius: 4px; text-decoration: none;
+    border: 2px solid var(--gold);
+    transition: transform .15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn.small { font-size: var(--step--1); padding: 8px 14px; }
+  .btn.ghost { background: transparent; color: var(--ink); border-color: var(--rule); }
+
+  /* Hero */
+  .hero { padding-block: 64px 56px; display: grid; grid-template-columns: 1.35fr 1fr; gap: 48px; align-items: end; }
+  .hero h1 {
+    font-size: var(--step-4); font-weight: 900; font-variation-settings: "wdth" 118;
+    letter-spacing: -0.02em; line-height: 0.95; margin-top: 14px;
+  }
+  .hero h1 .hl { background: linear-gradient(transparent 62%, var(--gold) 62%, var(--gold) 92%, transparent 92%); padding-inline: 2px; }
+  .hero .lede { font-size: var(--step-1); max-width: 34ch; margin-top: 22px; color: var(--ink); }
+  .hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+  /* Title block, styled like an engineering drawing's */
+  .titleblock {
+    background: var(--surface);
+    border: 2px solid var(--ink);
+    display: grid; grid-template-columns: 1fr 1fr;
+    font-size: 0.9375rem;
+  }
+  .titleblock > div { padding: 10px 14px; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); min-width: 0; }
+  .titleblock > div:nth-child(2n) { border-right: none; }
+  .titleblock > div.full { grid-column: 1 / -1; border-right: none; }
+  .titleblock > div:last-child { border-bottom: none; }
+  .titleblock .k { display: block; font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .titleblock .v { display: block; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .titleblock .full .v { font-family: var(--display); font-weight: 800; font-variation-settings: "wdth" 112; font-size: var(--step-1); }
+
+  section { padding-block: 64px; border-top: 1px solid var(--rule); }
+  .sec-head { display: grid; gap: 10px; margin-bottom: 36px; max-width: 62ch; }
+  .sec-head p { color: var(--muted); }
+
+  /* The loop */
+  .loop { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; counter-reset: step; }
+  .loop li {
+    position: relative; padding: 18px 20px 20px; background: var(--surface);
+    border: 1.5px solid var(--ink); margin-right: 28px;
+  }
+  .loop li:last-child { margin-right: 0; }
+  .loop li::after {
+    content: ""; position: absolute; top: 50%; right: -29px; width: 28px; height: 1.5px; background: var(--ink);
+  }
+  .loop li::before {
+    content: ""; position: absolute; top: calc(50% - 5px); right: -30px;
+    border-left: 8px solid var(--ink); border-top: 5px solid transparent; border-bottom: 5px solid transparent;
+    z-index: 1;
+  }
+  .loop li:last-child::after, .loop li:last-child::before { display: none; }
+  .loop .n { font-family: var(--mono); font-size: var(--step--1); color: var(--muted); }
+  .loop h3 { margin-top: 4px; }
+  .loop p { font-size: 0.9375rem; color: var(--muted); margin-top: 6px; }
+  .return {
+    margin-top: 0; margin-right: 0; height: 40px; position: relative;
+    border: 1.5px dashed var(--green); border-top: none; margin-inline: 12% 12%;
+  }
+  .return span {
+    position: absolute; left: 50%; bottom: -12px; transform: translateX(-50%);
+    background: var(--paper); padding-inline: 10px;
+    font-family: var(--mono); font-size: var(--step--1); color: var(--green); letter-spacing: 0.06em; white-space: nowrap;
+  }
+
+  /* Topics */
+  .topics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 2px solid var(--ink); }
+  .topic { padding: 22px 22px 26px 0; border-bottom: 1px solid var(--rule); display: grid; gap: 8px; align-content: start; }
+  .topic:not(:nth-child(3n+1)) { padding-left: 22px; border-left: 1px solid var(--rule); }
+  .topic .tag { font-family: var(--mono); font-size: 0.75rem; color: var(--green); letter-spacing: 0.06em; }
+  .topic p { color: var(--muted); font-size: 0.9875rem; }
+
+  /* Projects */
+  .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .project { background: var(--surface); border: 1px solid var(--rule); padding: 20px; display: grid; gap: 8px; align-content: start; }
+  .project .tools { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
+  .project p { font-size: 0.9375rem; }
+
+  /* Ethics */
+  .ethics { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .questions { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+  .questions li { padding: 14px 0; border-bottom: 1px solid var(--rule); font-size: var(--step-0); }
+  .questions li:first-child { border-top: 2px solid var(--ink); }
+  .quotes { display: grid; gap: 20px; align-content: start; }
+  blockquote {
+    margin: 0; padding: 4px 0 4px 20px; border-left: 3px solid var(--gold);
+    font-size: var(--step-1); line-height: 1.45; font-style: italic;
+  }
+  blockquote cite { display: block; margin-top: 8px; font-style: normal; font-family: var(--mono); font-size: var(--step--1); color: var(--muted); }
+
+  /* How it works */
+  .how { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 48px; }
+  .how div { display: grid; gap: 6px; padding-top: 14px; border-top: 2px solid var(--ink); }
+  .how p { color: var(--muted); }
+
+  /* FAQ */
+  .faq { max-width: 760px; }
+  details { border-bottom: 1px solid var(--rule); }
+  details:first-of-type { border-top: 2px solid var(--ink); }
+  summary {
+    cursor: pointer; list-style: none; padding: 16px 32px 16px 0; position: relative;
+    font-weight: 600; font-size: var(--step-0);
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; position: absolute; right: 4px; top: 12px; font-family: var(--mono); font-size: 1.4rem; color: var(--green); }
+  details[open] summary::after { content: "−"; }
+  details p { padding: 0 0 18px; color: var(--muted); max-width: 64ch; }
+
+  /* Sign up */
+  .signup { background: var(--green); color: #F5F7F3; border-top: none; }
+  .signup .wrap { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center; }
+  .signup h2 { color: #FFFFFF; }
+  .signup p { color: #CFE0D6; margin-top: 12px; max-width: 52ch; }
+  .signup .facts { font-family: var(--mono); font-size: var(--step--1); letter-spacing: 0.04em; color: #CFE0D6; display: grid; gap: 6px; margin-top: 18px; }
+  :root[data-theme="dark"] .signup { background: #1C3A2D; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .signup { background: #1C3A2D; } }
+
+  .flyer figure { margin: 0; display: grid; gap: 12px; }
+  .flyer img { width: 100%; height: auto; border: 1px solid var(--rule); display: block; }
+  .flyer figcaption { color: var(--muted); font-size: 0.9375rem; }
+
+  footer { padding-block: 32px 48px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.9375rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; gap: 36px; padding-block: 44px 40px; }
+    .topics, .projects { grid-template-columns: 1fr 1fr; }
+    .topic:not(:nth-child(3n+1)) { padding-left: 0; border-left: none; }
+    .topic:nth-child(2n) { padding-left: 22px; border-left: 1px solid var(--rule); }
+    .ethics, .signup .wrap { grid-template-columns: 1fr; gap: 32px; }
+    .loop { grid-template-columns: 1fr 1fr; gap: 28px 0; }
+    .loop li:nth-child(2) { margin-right: 0; }
+    .loop li:nth-child(2)::after, .loop li:nth-child(2)::before { display: none; }
+    .return { display: none; }
+    .loop-note { display: block !important; }
+  }
+  @media (max-width: 600px) {
+    section { padding-block: 48px; }
+    .topics, .projects, .how { grid-template-columns: 1fr; }
+    .topic:nth-child(2n) { padding-left: 0; border-left: none; }
+    .loop { grid-template-columns: 1fr; gap: 24px; }
+    .loop li { margin-right: 0; }
+    .loop li::after { top: auto; bottom: -25px; right: auto; left: 28px; width: 1.5px; height: 24px; }
+    .loop li::before { top: auto; bottom: -26px; right: auto; left: 24px; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ink); border-bottom: none; }
+    .loop li:nth-child(2)::after, .loop li:nth-child(2)::before { display: block; }
+    .loop li:last-child::after, .loop li:last-child::before { display: none; }
+    .topbar .btn { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="course"><b>EGR 4V97</b> · Spring 2027 · Baylor University</span>
+    <a class="btn small" href="#signup">Request a seat</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <span class="label">School of Engineering &amp; Computer Science · 1 credit hour</span>
+      <h1>AI for <span class="hl">Engineers</span></h1>
+      <p class="lede">Learn how AI models actually work, practice using them on real engineering problems, and build the judgment to weigh what they cost the people and places around you.</p>
+      <div class="ctas">
+        <a class="btn" href="#signup">Request a seat</a>
+        <a class="btn ghost" href="#learn">See what we cover</a>
+      </div>
+    </div>
+
+    <div class="titleblock" aria-label="Course details">
+      <div class="full"><span class="k">Title</span><span class="v">AI for Engineers</span></div>
+      <div><span class="k">Course</span><span class="v">EGR 4V97</span></div>
+      <div><span class="k">Term</span><span class="v">Spring 2027</span></div>
+      <div><span class="k">Meets</span><span class="v">Wed 12:20–1:10 PM</span></div>
+      <div><span class="k">Credit</span><span class="v">1 hour</span></div>
+      <div><span class="k">Prerequisites</span><span class="v">None</span></div>
+      <div><span class="k">Exams</span><span class="v">None</span></div>
+      <div class="full"><span class="k">Instructor</span><span class="v" style="font-family:var(--body);font-size:1rem;font-weight:600;font-variation-settings:normal">Dr. Mike Thompson, Electrical &amp; Computer Engineering</span></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">The method</span>
+        <h2>Treat AI like any other engineering tool</h2>
+        <p>Every week we run the same loop on a different problem. You define what you need, give the model the right context, check what comes back, and decide whether it's good enough to use.</p>
+      </div>
+      <ol class="loop">
+        <li><span class="n">01</span><h3>Define the problem</h3><p>Requirements, constraints, and what "correct" looks like before you open a chat window.</p></li>
+        <li><span class="n">02</span><h3>Prompt &amp; context</h3><p>Give the model the data, files, and instructions it needs. Context matters more than clever wording.</p></li>
+        <li><span class="n">03</span><h3>Run the model</h3><p>Pick the right tool and model for the job. Weigh speed, accuracy, and cost.</p></li>
+        <li><span class="n">04</span><h3>Verify &amp; use</h3><p>Test the output against known answers, units, and standards. Then ship it or go back.</p></li>
+      </ol>
+      <div class="return" aria-hidden="true"><span>iterate &amp; improve</span></div>
+      <p class="label loop-note" style="display:none;margin-top:20px;color:var(--green)">↺ Step 4 feeds back into step 1. Iterate &amp; improve.</p>
+    </div>
+  </section>
+
+  <section id="learn">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">What you'll learn</span>
+        <h2>Six areas, woven through the semester</h2>
+        <p>Topics change with the field. These six areas run underneath everything we do.</p>
+      </div>
+      <div class="topics">
+        <div class="topic"><span class="tag">FUNDAMENTALS</span><h3>How AI works</h3><p>Models, tokens, training data, and context windows. A working mental model of what is happening when you hit enter.</p></div>
+        <div class="topic"><span class="tag">TRADE-OFFS</span><h3>Cost &amp; performance</h3><p>Fast vs. reasoning models, free vs. paid tiers, accuracy vs. speed. Choosing the right model is an engineering decision.</p></div>
+        <div class="topic"><span class="tag">PRACTICE</span><h3>Tools &amp; applications</h3><p>AI for design, coding, analysis, and documentation, from chat assistants and NotebookLM to coding agents and vibe-coding tools.</p></div>
+        <div class="topic"><span class="tag">FAILURE MODES</span><h3>Limitations &amp; risks</h3><p>Hallucinations, confident errors, stale knowledge, and the situations where you should not use AI at all.</p></div>
+        <div class="topic"><span class="tag">QUALITY</span><h3>Verification</h3><p>Techniques for checking AI output against first principles, test cases, and references, so you can trust what you sign off on.</p></div>
+        <div class="topic"><span class="tag">RESPONSIBILITY</span><h3>Ethics &amp; societal impact</h3><p>Bias, privacy, intellectual property, energy and water use, effects on jobs, and your professional obligations as an engineer.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">Real problems</span>
+        <h2>What students built last spring</h2>
+        <p>Students bring their own problems from classes, research, jobs, and hobbies. Here is some of what the Spring 2026 group made.</p>
+      </div>
+      <div class="projects">
+        <div class="project"><span class="tools">CAD · AUTOMATION</span><h3>SolidWorks tolerance helper</h3><p>A tool that automates dimensioning and tolerance checks in SolidWorks drawings.</p></div>
+        <div class="project"><span class="tools">CLAUDE · SHELL · LATEX</span><h3>Capstone report templates</h3><p>A LaTeX template system with scripts and documentation that senior design teams can reuse.</p></div>
+        <div class="project"><span class="tools">GEMINI API · REACT</span><h3>Cover letter generator</h3><p>A working web app, plus a startup pitch deck, product requirements document, and market analysis.</p></div>
+        <div class="project"><span class="tools">NOTEBOOKLM · GEMINI</span><h3>Electronics III exam toolkit</h3><p>Study guides, practice problems, and audio reviews built from course notes.</p></div>
+        <div class="project"><span class="tools">GEMINI GEM · CSV</span><h3>Strategic plan dashboards</h3><p>Dashboards that track progress against a real organization's strategic plan, plus probability models for travel decisions.</p></div>
+        <div class="project"><span class="tools">CLAUDE · LOVABLE</span><h3>Medical AI app wireframe</h3><p>A clickable React prototype with a Rust backend architecture and a Jira board to plan the build.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap ethics">
+      <div>
+        <div class="sec-head" style="margin-bottom:24px">
+          <span class="label">Ethics &amp; society</span>
+          <h2>Questions we argue about</h2>
+          <p>Engineers are responsible for what their tools do. You'll leave with your own written AI philosophy, and you'll have tested it against your classmates.</p>
+        </div>
+        <ul class="questions">
+          <li>When does using AI help you learn, and when does it replace the learning?</li>
+          <li>Who is accountable when an AI-assisted design fails?</li>
+          <li>What data should never go into a chatbot?</li>
+          <li>Who pays for the power and water behind every prompt?</li>
+          <li>How will AI change the engineering jobs you're training for?</li>
+        </ul>
+      </div>
+      <div class="quotes">
+        <span class="label">Heard in class, Spring 2026</span>
+        <blockquote>"If you put something into AI, the AI is coming to the conclusion, not you. And then you're treating that conclusion as if you came to it."<cite>Student, ethics discussion</cite></blockquote>
+        <blockquote>"Because AI is able to do the small tasks for me, I have more mental capacity to do the harder tasks."<cite>Student, ethics discussion</cite></blockquote>
+        <blockquote>"It's enabling me to do more technical projects than I would have wanted to do otherwise."<cite>Student, ethics discussion</cite></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">How the class runs</span>
+        <h2>A learning group, not a lecture</h2>
+      </div>
+      <div class="how">
+        <div><h3>Meet once a week</h3><p>Wednesdays at 12:20. We look at new tools and ideas, demo what's working, and talk through what isn't.</p></div>
+        <div><h3>Build a portfolio</h3><p>Upload your experiments to a shared folder: prompts, code, designs, reports. They document your growth over the semester.</p></div>
+        <div><h3>Grading by engagement</h3><p>No exams or papers. Show up, take part, and keep adding to your portfolio, and you stay on track for an A.</p></div>
+        <div><h3>Start where you are</h3><p>No coding experience required. Students who already code can take on bigger agent and software projects.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap faq">
+      <div class="sec-head">
+        <span class="label">Questions</span>
+        <h2>FAQ</h2>
+      </div>
+      <details><summary>Who should take this course?</summary><p>Engineering and computer science students at any level who want to use AI well in their coursework, research, and careers. Students from other majors who are interested in engineering applications are welcome too.</p></details>
+      <details><summary>Do I need to know how to code?</summary><p>No. Every activity can be done without programming. If you do code, you'll have room to go further with coding agents and AI-built software.</p></details>
+      <details><summary>Do I have to pay for AI subscriptions?</summary><p>Most of what we do works on free tiers. When a paid tool matters, we'll work out access together, so you won't be required to buy anything.</p></details>
+      <details><summary>Is there a textbook?</summary><p>No. The field moves too fast for one. Weekly materials, short videos, and readings are posted on Canvas.</p></details>
+      <details><summary>How is the course graded?</summary><p>It's a letter-graded, one-credit course. Your grade is based on attendance, participation in discussion, and the artifacts you upload. There are no exams.</p></details>
+      <details><summary>Will we cover how AI works, or just how to use it?</summary><p>Both. Knowing how a model generates text explains why it hallucinates, why answers change, and why the context you give it matters so much.</p></details>
+      <details><summary>Can I take it with a friend?</summary><p>Yes, please do. The class is built around sharing what you find, and it's more useful with people you already work with.</p></details>
+    </div>
+  </section>
+
+  <section class="signup" id="signup">
+    <div class="wrap">
+      <div>
+        <span class="label" style="color:#FFB81C">Spring 2027 enrollment</span>
+        <h2 style="margin-top:10px">Request a seat</h2>
+        <p>Seats are limited, and we aim for a group with a mix of majors and years. Fill out the short interest form and you'll get a reply about enrollment.</p>
+        <div class="facts"><span>EGR 4V97 · 1 credit hour</span><span>Wednesdays 12:20–1:10 PM</span></div>
+      </div>
+      <div>
+        <a class="btn" href="https://baylor.qualtrics.com/jfe/form/SV_29pSjF2zIvy1INM" target="_blank" rel="noopener">Open the interest form →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="flyer">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">Spread the word</span>
+        <h2>Course flyer</h2>
+      </div>
+      <figure>
+        <img src="flyer.jpg" alt="Course flyer for EGR 4V97, Engineering with Generative AI: How AI works, cost and trade-offs, tools and applications, limitations and risks, verification, and ethical and responsible use. 1 credit hour, meets Wednesdays 12:20 to 1:10 PM." width="1400" height="788" loading="lazy">
+        <figcaption>Share it with a friend who should be in the room.</figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>EGR 4V97 · AI for Engineers · Spring 2027</span>
+    <span>Dr. Mike Thompson, Department of Electrical &amp; Computer Engineering, Baylor University</span>
+  </div>
+</footer>
+</body>
+</html>
