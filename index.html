@@ -226,6 +226,18 @@
   :root[data-theme="dark"] .signup { background: #1C3A2D; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .signup { background: #1C3A2D; } }
 
+  .email-box { display: grid; gap: 18px; justify-items: start; }
+  .email-addr { display: grid; gap: 4px; }
+  .email-addr .k { font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; color: #CFE0D6; }
+  .email-addr .addr { font-family: var(--mono); font-size: 0.9375rem; color: #FFFFFF; user-select: all; overflow-wrap: anywhere; }
+  .copy {
+    justify-self: start; margin-top: 4px; cursor: pointer;
+    font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.04em;
+    background: transparent; color: #FFFFFF; border: 1px solid #6E9A84; border-radius: 4px; padding: 6px 10px;
+  }
+  .copy:hover { border-color: #FFB81C; }
+  .copy:focus-visible { outline: 3px solid #FFB81C; outline-offset: 2px; }
+  .include { margin: 0; padding-left: 18px; color: #CFE0D6; font-size: 0.9375rem; display: grid; gap: 2px; }
   .flyer figure { margin: 0; display: grid; gap: 12px; }
   .flyer img { width: 100%; height: auto; border: 1px solid var(--rule); display: block; }
   .flyer figcaption { color: var(--muted); font-size: 0.9375rem; }
@@ -396,6 +408,7 @@
       <details><summary>Do I need to know how to code?</summary><p>No. Every activity can be done without programming. If you do code, you'll have room to go further with coding agents and AI-built software.</p></details>
       <details><summary>Do I have to pay for AI subscriptions?</summary><p>Most of what we do works on free tiers. When a paid tool matters, we'll work out access together, so you won't be required to buy anything.</p></details>
       <details><summary>Is there a textbook?</summary><p>No. The field moves too fast for one. Weekly materials, short videos, and readings are posted on Canvas.</p></details>
+      <details><summary>How do I sign up?</summary><p>Email Dr. Thompson at Michael_W_Thompson@baylor.edu with your name, major, year, and a few sentences on why you want to take the course. Seats are limited, so write early. You'll get a reply about how to enroll.</p></details>
       <details><summary>How is the course graded?</summary><p>It's a letter-graded, one-credit course. Your grade is based on attendance, participation in discussion, and the artifacts you upload. There are no exams.</p></details>
       <details><summary>Will we cover how AI works, or just how to use it?</summary><p>Both. Knowing how a model generates text explains why it hallucinates, why answers change, and why the context you give it matters so much.</p></details>
       <details><summary>Can I take it with a friend?</summary><p>Yes, please do. The class is built around sharing what you find, and it's more useful with people you already work with.</p></details>
@@ -407,11 +420,21 @@
       <div>
         <span class="label" style="color:#FFB81C">Spring 2027 enrollment</span>
         <h2 style="margin-top:10px">Request a seat</h2>
-        <p>Seats are limited, and we aim for a group with a mix of majors and years. Fill out the short interest form and you'll get a reply about enrollment.</p>
+        <p>Seats are limited, and we aim for a group with a mix of majors and years. To request a seat, email Dr. Thompson with your <strong>major</strong> and a <strong>short explanation of why you're interested</strong> in the course. You'll get a reply about enrollment.</p>
         <div class="facts"><span>EGR 4V97 · 1 credit hour</span><span>Wednesdays 12:20–1:10 PM</span></div>
       </div>
-      <div>
-        <a class="btn" href="https://baylor.qualtrics.com/jfe/form/SV_29pSjF2zIvy1INM" target="_blank" rel="noopener">Open the interest form →</a>
+      <div class="email-box">
+        <a class="btn" href="mailto:Michael_W_Thompson@baylor.edu?subject=EGR%204V97%20Spring%202027%20-%20Seat%20request&amp;body=Dr.%20Thompson%2C%0A%0AI%27d%20like%20to%20request%20a%20seat%20in%20EGR%204V97%20AI%20for%20Engineers%20for%20Spring%202027.%0A%0AName%3A%0AMajor%3A%0AYear%20%28freshman%2C%20sophomore%2C%20junior%2C%20senior%2C%20grad%29%3A%0A%0AWhy%20I%27m%20interested%20in%20the%20course%20%28a%20few%20sentences%29%3A%0A%0A%0AThanks%2C%0A">Email to request a seat →</a>
+        <div class="email-addr">
+          <span class="k">Or write to</span>
+          <span class="addr" id="email-addr">Michael_W_Thompson@baylor.edu</span>
+          <button type="button" class="copy" id="copy-email">Copy address</button>
+        </div>
+        <ul class="include">
+          <li>Subject: EGR 4V97 Spring 2027 seat request</li>
+          <li>Your name, major, and year</li>
+          <li>A few sentences on why you want to take the course</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -436,5 +459,24 @@
     <span>Dr. Mike Thompson, Department of Electrical &amp; Computer Engineering, Baylor University</span>
   </div>
 </footer>
+
+<script>
+  (function () {
+    var btn = document.getElementById("copy-email");
+    var addr = document.getElementById("email-addr");
+    if (!btn || !addr) return;
+    function selectAddr() {
+      var r = document.createRange(); r.selectNodeContents(addr);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    }
+    btn.addEventListener("click", function () {
+      var text = addr.textContent.trim();
+      function done(msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = "Copy address"; }, 2000); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done("Copied"); }, function () { selectAddr(); done("Press Ctrl/Cmd+C"); });
+      } else { selectAddr(); done("Press Ctrl/Cmd+C"); }
+    });
+  })();
+</script>
 </body>
 </html>
